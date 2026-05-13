@@ -1,0 +1,68 @@
+complaint-management-system/
+│
+├── admin-portal/                    # Admin Portal Frontend
+│   ├── admin_login.html
+│   ├── admin_login.css
+│   ├── admin_register.html
+│   ├── admin_register.css
+│   ├── admin_dashboard.html
+│   ├── admin_dashboard.css
+│   └── script.js
+│
+├── user-portal/                     # User Portal Frontend
+│   ├── index.html                  # User login
+│   ├── register.html               # User registration
+│   ├── dashboard.html              # User dashboard
+│   ├── submit_complaint.html       # Submit complaint
+│   ├── complaint_details.html      # View complaint details
+│   ├── user_login.css
+│   ├── user_register.css
+│   ├── user_dashboard.css
+│   └── user_script.js
+│
+├── backend/                         # Node.js Backend
+│   ├── server.js                   # Main server file
+│   ├── package.json                # Dependencies
+│   ├── .env                        # Environment variables
+│   │
+│   ├── config/
+│   │   └── db.js                   # MongoDB connection
+│   │
+│   ├── models/
+│   │   ├── User.js                 # User model
+│   │   ├── Admin.js                # Admin model
+│   │   ├── Complaint.js            # Complaint model
+│   │   ├── Notification.js         # Notification model
+│   │   └── Department.js           # Department model
+│   │
+│   ├── middleware/
+│   │   ├── auth.js                 # Authentication middleware
+│   │   ├── adminAuth.js            # Admin authentication
+│   │   └── validation.js           # Input validation
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js           # Authentication routes
+│   │   ├── adminRoutes.js          # Admin routes
+│   │   ├── complaintRoutes.js      # Complaint routes
+│   │   ├── notificationRoutes.js   # Notification routes
+│   │   └── userRoutes.js           # User routes
+│   │
+│   ├── controllers/
+│   │   ├── authController.js       # Authentication logic
+│   │   ├── adminController.js      # Admin logic
+│   │   ├── complaintController.js  # Complaint logic
+│   │   ├── notificationController.js # Notification logic
+│   │   └── userController.js       # User logic
+│   │
+│   └── utils/
+│       ├── generateToken.js        # JWT token generator
+│       ├── sendEmail.js            # Email sender
+│       └── responseFormatter.js    # API response formatter
+│
+├── public/                          # Static files
+│   ├── css/
+│   ├── js/
+│   ├── images/
+│   └── uploads/
+│
+└── README.md                        # Project documentation

@@ -1,0 +1,572 @@
+/* ============================================
+   ADMIN REGISTER PAGE STYLES
+   Complete File
+   ============================================ */
+
+/* CSS Variables */
+:root {
+    --primary-color: #4a6cf7;
+    --primary-dark: #3d5bd9;
+    --success-color: #28a745;
+    --white: #ffffff;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-500: #adb5bd;
+    --gray-600: #6c757d;
+    --gray-700: #495057;
+    --gray-800: #343a40;
+    --border-radius: 10px;
+    --border-radius-sm: 6px;
+    --border-radius-lg: 15px;
+    --box-shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.15);
+    --transition-speed: 0.3s;
+    --gradient-success: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fb;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Register Container */
+.register-container {
+    width: 100%;
+    max-width: 1100px;
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--box-shadow-lg);
+    display: flex;
+}
+
+/* Left Side - Info */
+.register-info {
+    flex: 1;
+    background: var(--gradient-success);
+    padding: 60px 40px;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    min-height: 600px;
+}
+
+.info-content i {
+    font-size: 80px;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.info-content h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.info-content p {
+    font-size: 16px;
+    opacity: 0.95;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+/* Features List */
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.feature i {
+    font-size: 22px;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Right Side - Register Form */
+.register-form-section {
+    flex: 1.2;
+    padding: 50px 50px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h2 {
+    font-size: 28px;
+    color: var(--gray-800);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.form-header p {
+    color: var(--gray-600);
+    font-size: 15px;
+}
+
+/* Form Row */
+.register-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Form Group */
+.register-form .form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.register-form label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--gray-700);
+    font-size: 14px;
+}
+
+.register-form label i {
+    color: var(--primary-color);
+    width: 18px;
+    text-align: center;
+}
+
+.register-form input,
+.register-form select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    font-size: 15px;
+    transition: all var(--transition-speed);
+    background: var(--gray-100);
+}
+
+.register-form input:focus,
+.register-form select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.1);
+}
+
+.register-form input::placeholder {
+    color: var(--gray-500);
+}
+
+/* Select Icon */
+.select-icon {
+    position: absolute;
+    right: 15px;
+    top: 42px;
+    color: var(--gray-500);
+    pointer-events: none;
+    font-size: 14px;
+}
+
+/* Password Strength */
+.password-strength {
+    height: 5px;
+    background: var(--gray-200);
+    border-radius: 5px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0;
+    background: var(--danger-color);
+    border-radius: 5px;
+    transition: all var(--transition-speed);
+}
+
+.strength-bar.weak { width: 33%; background: var(--danger-color); }
+.strength-bar.medium { width: 66%; background: #ffc107; }
+.strength-bar.strong { width: 100%; background: var(--success-color); }
+
+.strength-text {
+    font-size: 12px;
+    color: var(--gray-600);
+    margin-top: 6px;
+    display: block;
+}
+
+/* Password Toggle */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 50px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--gray-500);
+    cursor: pointer;
+    font-size: 16px;
+    transition: all var(--transition-speed);
+    padding: 5px;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+}
+
+/* Terms Checkbox */
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--gray-600);
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.terms input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.terms a {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.terms a:hover {
+    text-decoration: underline;
+}
+
+/* Register Button */
+.btn-register {
+    width: 100%;
+    padding: 16px;
+    background: var(--gradient-success);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+}
+
+.btn-register:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(17, 153, 142, 0.4);
+}
+
+.btn-register:active {
+    transform: translateY(-1px);
+}
+
+/* Form Footer */
+.form-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--gray-600);
+    font-size: 14px;
+}
+
+.form-footer a {
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: all var(--transition-speed);
+}
+
+.form-footer a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ============================================
+   ERROR & SUCCESS STATES
+   ============================================ */
+
+.form-group.error input,
+.form-group.error select {
+    border-color: var(--danger-color);
+}
+
+.form-group.error .error-message {
+    display: block;
+}
+
+.form-group.success input,
+.form-group.success select {
+    border-color: var(--success-color);
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 900px) {
+    .register-container {
+        flex-direction: column;
+    }
+
+    .register-info {
+        min-height: auto;
+        padding: 40px 30px;
+    }
+
+    .info-content i {
+        font-size: 50px;
+    }
+
+    .info-content h1 {
+        font-size: 24px;
+    }
+
+    .register-form-section {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .register-form .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .register-form-section {
+        padding: 30px 20px;
+    }
+
+    .form-header h2 {
+        font-size: 24px;
+    }
+
+    .info-content {
+        text-align: center;
+    }
+
+    .feature {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-info {
+        display: none;
+    }
+
+    .register-form-section {
+        padding: 25px 15px;
+    }
+
+    .features-list {
+        display: none;
+    }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   SCROLLBAR STYLES
+   ============================================ */
+
+.register-form-section::-webkit-scrollbar {
+    width: 8px;
+}
+
+.register-form-section::-webkit-scrollbar-track {
+    background: var(--gray-200);
+}
+
+.register-form-section::-webkit-scrollbar-thumb {
+    background: var(--gray-400);
+    border-radius: 4px;
+}
+
+.register-form-section::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-500);
+}
+
+/* ============================================
+   PASSWORD VISIBILITY ICON STATES
+   ============================================ */
+
+.password-wrapper .fa-eye-slash {
+    color: var(--primary-color);
+}
+
+/* ============================================
+   LOADING STATE FOR BUTTON
+   ============================================ */
+
+.btn-register.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.btn-register.loading::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 10px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   SELECT DROPDOWN STYLES
+   ============================================ */
+
+.register-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236c757d' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    padding-right: 40px;
+}
+
+.register-form select::-ms-expand {
+    display: none;
+}
+
+/* ============================================
+   FOCUS VISIBLE STATES
+   ============================================ */
+
+.register-form input:focus-visible,
+.register-form select:focus-visible,
+.register-form textarea:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   DARK MODE SUPPORT (OPTIONAL)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    .register-container {
+        background: var(--gray-900);
+    }
+
+    .register-form-section {
+        background: var(--gray-800);
+    }
+
+    .form-header h2 {
+        color: var(--gray-100);
+    }
+
+    .form-header p {
+        color: var(--gray-400);
+    }
+
+    .register-form label {
+        color: var(--gray-300);
+    }
+
+    .register-form input,
+    .register-form select {
+        background: var(--gray-700);
+        border-color: var(--gray-600);
+        color: var(--gray-100);
+    }
+
+    .register-form input::placeholder {
+        color: var(--gray-500);
+    }
+
+    .form-footer {
+        color: var(--gray-400);
+    }
+}

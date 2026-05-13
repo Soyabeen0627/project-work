@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Complaint Management System</title>
+    <link rel="stylesheet" href="user_dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shield-alt"></i>
+                <span>Complaint Portal</span>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="userName">User Name</h4>
+                    <span id="userDept" class="dept-badge">Department</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="navigateToSection('dashboard', event)">
+    <i class="fas fa-tachometer-alt"></i>
+    <span>Dashboard</span>
+</a>
+
+<a href="#" class="nav-item" onclick="navigateToSection('complaints',event)">
+    <i class="fas fa-list-alt"></i>
+    <span>My Complaints</span>
+</a>
+
+<a href="submit_complaint.html" class="nav-item">
+    <i class="fas fa-plus-circle"></i>
+    <span>Submit Complaint</span>
+</a>
+
+<a href="#" class="nav-item" onclick="navigateToSection('notifications', event)">
+    <i class="fas fa-bell"></i>
+    <span>Notifications</span>
+</a>
+
+<a href="#" class="nav-item" onclick="navigateToSection('profile', event)">
+    <i class="fas fa-user-cog"></i>
+    <span>My Profile</span>
+</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2>Dashboard Overview</h2>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search complaints..." onkeyup="searchComplaints()">
+                    </div>
+                    <div class="header-notifications" onclick="showNotificationPanel()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">5</span>
+                    </div>
+                    <div class="user-menu">
+                        <div class="user-avatar" onclick="toggleUserMenu()">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+
+<!-- DASHBOARD SECTION -->
+<div id="dashboardSection" class="section">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingCount">0</h3>
+                            <p>Pending Complaints</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon progress">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="progressCount">0</h3>
+                            <p>In Progress</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon completed">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="completedCount">0</h3>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Main Grid -->
+                <div class="main-grid">
+                    <!-- My Complaints -->
+                    <div class="card complaints-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-list"></i> My Complaints</h3>
+                            <a href="submit_complaint.html" class="btn-primary">
+                                <i class="fas fa-plus"></i> New Complaint
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <!-- Filter Buttons -->
+                            <div class="department-filter">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="pending">Pending</button>
+                                <button class="filter-btn" data-filter="in_progress">In Progress</button>
+                                <button class="filter-btn" data-filter="completed">Completed</button>
+                            </div>
+                            
+                            <table class="complaints-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Department</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="complaintsTableBody">
+                                    <!-- Dynamic content will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Progress Reports -->
+                    <div class="card progress-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-pie"></i> Progress Overview</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="progress-stats">
+                                <div class="progress-item">
+                                    <div class="progress-label">
+                                        <span>Pending</span>
+                                        <span id="pendingPercent">0%</span>
+                                    </div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar pending" id="pendingBar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-label">
+                                        <span>In Progress</span>
+                                        <span id="progressPercent">0%</span>
+                                    </div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar progress" id="progressBar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-label">
+                                        <span>Completed</span>
+                                        <span id="completedPercent">0%</span>
+                                    </div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar completed" id="completedBar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-placeholder">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Visual Chart Representation</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Notifications -->
+                    <div class="card notifications-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bell"></i> Recent Notifications</h3>
+                            <button class="btn-view-all" onclick="viewAllNotifications()">View All</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="notifications-list" id="notificationsList">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card quick-actions-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-actions">
+                                <a href="submit_complaint.html" class="action-card">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>New Complaint</span>
+                                </a>
+                                <div class="action-card" onclick="exportComplaintsToCSV()">
+                                    <i class="fas fa-file-download"></i>
+                                    <span>Export Data</span>
+                                </div>
+                                <div class="action-card" onclick="toggleDarkMode()">
+                                    <i class="fas fa-moon"></i>
+                                    <span>Dark Mode</span>
+                                </div>
+                                <td>
+    <button class="action-btn view" onclick="viewComplaint('${complaint._id}')">
+        <i class="fas fa-eye"></i>
+    </button>
+</td>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- COMPLAINTS SECTION -->
+<div id="complaintsSection" class="section" style="display:none;">
+    <h2 style="padding:20px;">My Complaints</h2>
+    <div style="padding:20px;">
+        <table class="complaints-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="complaintsList"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- NOTIFICATIONS SECTION -->
+<div id="notificationsSection" class="section"style="display:none;">
+    <h2 style="padding:20px;">Notifications</h2>
+    <div id="allNotifications" style="padding:20px;"></div>
+</div>
+
+<!-- PROFILE SECTION -->
+<div id="profileSection" class="section"style="display:none;">
+    <h2 style="padding:20px;">My Profile</h2>
+    <div style="padding:20px;">
+        <p><strong>Name:</strong> <span id="profileName"></span></p>
+        <p><strong>Department:</strong> <span id="profileDept"></span></p>
+        <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+    </div>
+</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div class="notification-dropdown" id="notificationDropdown">
+        <div class="notification-dropdown-header">
+            <h3>Notifications</h3>
+            <span class="mark-read" onclick="markAllAsRead()">Mark all as read</span>
+        </div>
+        <div class="notification-dropdown-body" id="notificationDropdownBody">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+        <div class="notification-dropdown-footer">
+            <a href="#" onclick="viewAllNotifications()">View all notifications</a>
+        </div>
+    </div>
+
+    <!-- Complaint Details Modal -->
+    <div class="modal-overlay" id="complaintModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Complaint Details</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p class="loading-text">Loading...</p>
+    </div>
+
+    <script src="user_script.js"></script>
+</body>
+</html>
