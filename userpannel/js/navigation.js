@@ -23,3 +23,5 @@ function navigateToSection(sectionName, event) {
 
     return false;
 }
+
+window.navigateToSection = navigateToSection;
